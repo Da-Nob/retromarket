@@ -14,7 +14,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
@@ -57,7 +56,6 @@ public class Anuncio {
   @Column(name = "titulo", length = 150, nullable = false)
   private String titulo;
 
-  @Lob
   @Column(name = "descricao")
   private String descricao;
 
