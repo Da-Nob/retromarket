@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,16 +37,11 @@ public class AnuncioService {
         return repository.save(completude);
     }
 
-    public List<AnuncioResponseDTO> listarAnuncios() {
-        List<Anuncio> anuncios = anuncioRepository.findAll();
+    public Page<AnuncioResponseDTO> listarAnuncios(Pageable pageable) {
+        Page<Anuncio> anuncios = anuncioRepository.findAll(pageable);
 
-        List<AnuncioResponseDTO> anunciosDTO = new ArrayList<>();
-
-        for(Anuncio anuncio: anuncios) {
-            anunciosDTO.add(toAnuncioResponseDTO(anuncio));
-        }
-
-        return anunciosDTO;
+        Page<AnuncioResponseDTO> pageDTO = anuncios.map(this::toAnuncioResponseDTO);
+        return pageDTO;
     };
 
     private AnuncioResponseDTO toAnuncioResponseDTO (Anuncio anuncio) {
