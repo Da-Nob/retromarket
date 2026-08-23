@@ -2,6 +2,7 @@ package br.edu.ifce.retromarket.services;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import br.edu.ifce.retromarket.dto.AnuncioDetalhesDTO;
 import br.edu.ifce.retromarket.dto.AnuncioResponseDTO;
 import br.edu.ifce.retromarket.dto.CategoriaResumoDTO;
 import br.edu.ifce.retromarket.dto.PlataformaResumoDTO;
@@ -25,16 +27,16 @@ public class AnuncioService {
     private AnuncioRepository anuncioRepository;
 
     @Autowired
-    private CompletudeRepository repository;
+    private CompletudeRepository completudeRepository;
 
      // Método para retornar a lista de
     @GetMapping("/completudes")
     public List<Completude> buscarCompletudes() {
-        return repository.findAll();
+        return completudeRepository.findAll();
     }
     @PostMapping("/completudes")
     public Completude criarCompletude(Completude completude) {
-        return repository.save(completude);
+        return completudeRepository.save(completude);
     }
 
     public Page<AnuncioResponseDTO> listarAnuncios(Pageable pageable) {
@@ -43,6 +45,10 @@ public class AnuncioService {
         Page<AnuncioResponseDTO> pageDTO = anuncios.map(this::toAnuncioResponseDTO);
         return pageDTO;
     };
+
+    public Optional <AnuncioDetalhesDTO> buscarPorId(Long id) {
+        Optional<Anuncio> anuncio = anuncioRepository.findById(id);
+    }
 
     private AnuncioResponseDTO toAnuncioResponseDTO (Anuncio anuncio) {
         AnuncioResponseDTO anuncioResponseDTO = new AnuncioResponseDTO();
@@ -66,6 +72,10 @@ public class AnuncioService {
 
         return anuncioResponseDTO;
 
+    }
+
+    private Optional<AnuncioDetalhesDTO> toOptionalAnuncioDto(Optional<Anuncio> anuncio) {
+        
     }
 
 }
