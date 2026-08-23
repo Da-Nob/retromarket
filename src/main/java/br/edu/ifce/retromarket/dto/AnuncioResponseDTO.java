@@ -3,6 +3,7 @@ package br.edu.ifce.retromarket.dto;
 import java.math.BigDecimal;
 
 public class AnuncioResponseDTO {
+    private Long id;
     private String titulo;
     private BigDecimal preco;
     private String condicao;
@@ -16,7 +17,7 @@ public class AnuncioResponseDTO {
     public AnuncioResponseDTO() {
     }
 
-    public AnuncioResponseDTO(String titulo, BigDecimal preco, String condicao, String completude, String status,
+    public AnuncioResponseDTO(Long id, String titulo, BigDecimal preco, String condicao, String completude, String status,
             String localizacao, String urlFotoPrincipal, PlataformaResumoDTO platafroma, CategoriaResumoDTO categoria) {
         this.titulo = titulo;
         this.preco = preco;
@@ -27,6 +28,14 @@ public class AnuncioResponseDTO {
         this.urlFotoPrincipal = urlFotoPrincipal;
         this.platafroma = platafroma;
         this.categoria = categoria;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getTitulo() {
@@ -100,6 +109,7 @@ public class AnuncioResponseDTO {
     public void setCategoria(CategoriaResumoDTO categoria) {
         this.categoria = categoria;
     }
+
 
     
 

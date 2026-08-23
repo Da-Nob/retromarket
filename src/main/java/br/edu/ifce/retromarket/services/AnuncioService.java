@@ -1,5 +1,6 @@
 package br.edu.ifce.retromarket.services;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,7 +8,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
-
+import br.edu.ifce.retromarket.dto.AnuncioResponseDTO;
+import br.edu.ifce.retromarket.dto.CategoriaResumoDTO;
+import br.edu.ifce.retromarket.dto.PlataformaResumoDTO;
 import br.edu.ifce.retromarket.entities.Anuncio;
 import br.edu.ifce.retromarket.entities.Completude;
 import br.edu.ifce.retromarket.repositories.AnuncioRepository;
@@ -18,6 +21,8 @@ public class AnuncioService {
 
     @Autowired
     private AnuncioRepository anuncioRepository;
+
+    @Autowired
     private CompletudeRepository repository;
 
      // Método para retornar a lista de
@@ -25,14 +30,45 @@ public class AnuncioService {
     public List<Completude> buscarCompletudes() {
         return repository.findAll();
     }
-
     @PostMapping("/completudes")
     public Completude criarCompletude(Completude completude) {
         return repository.save(completude);
     }
 
-    public List<Anuncio> listarAnuncios() {
-        return anuncioRepository.findAll();
+    public List<AnuncioResponseDTO> listarAnuncios() {
+        List<Anuncio> anuncios = anuncioRepository.findAll();
+
+        List<AnuncioResponseDTO> anunciosDTO = new ArrayList<>();
+
+        for(Anuncio anuncio: anuncios) {
+            anunciosDTO.add(toAnuncioResponseDTO(anuncio));
+        }
+
+        return anunciosDTO;
     };
+
+    private AnuncioResponseDTO toAnuncioResponseDTO (Anuncio anuncio) {
+        AnuncioResponseDTO anuncioResponseDTO = new AnuncioResponseDTO();
+        anuncioResponseDTO.setId(anuncio.getId());
+        anuncioResponseDTO.setTitulo(anuncio.getTitulo());
+        anuncioResponseDTO.setPreco(anuncio.getPreco());
+        anuncioResponseDTO.setLocalizacao(anuncio.getLocalizacao());
+        
+        anuncioResponseDTO.setCondicao(anuncio.getCondicao().getDescricao());
+        anuncioResponseDTO.setCompletude(anuncio.getCompletude().getDescricao());
+        anuncioResponseDTO.setStatus(anuncio.getStatus().getDescricao());
+
+        if (!anuncio.getFotos().isEmpty()) {
+            anuncioResponseDTO.setUrlFotoPrincipal(anuncio.getFotos().getFirst().getUrl());
+        }
+
+        
+        anuncioResponseDTO.setPlatafroma(new PlataformaResumoDTO(anuncio.getPlataforma().getId(), anuncio.getPlataforma().getNome()));
+        anuncioResponseDTO
+        .setCategoria(new CategoriaResumoDTO(anuncio.getCategoria().getId(), anuncio.getCategoria().getNome()));
+
+        return anuncioResponseDTO;
+
+    }
 
 }
